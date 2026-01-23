@@ -91,6 +91,24 @@ def shortest_path(source, target):
 
     If no possible path, returns None.
     """
+    print(f"source is {source}, target is {target}")
+    # Initialize the frontier
+    node = Node(state=source, parent=None, action=None)
+    frontier = StackFrontier()
+    frontier.add(node)
+    
+    while True:
+        if frontier.empty():
+            return None
+        node = frontier.remove()
+        #if node.state == target:
+            # TODO
+        
+        # Expand the node
+        neighbors = neighbors_for_person(node.state)
+        for movie_id, person_id in neighbors:
+            # TODO        
+
 
     # TODO
     raise NotImplementedError
