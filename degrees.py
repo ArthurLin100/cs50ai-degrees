@@ -107,7 +107,9 @@ def shortest_path(source, target):
         # Expand the node
         neighbors = neighbors_for_person(node.state)
         for movie_id, person_id in neighbors:
-            # TODO        
+            # Add neighbor to frontier
+            child_node = Node(state=person_id, parent=node, actionid=movie_id)
+            frontier.add(child_node)
 
 
     # TODO
