@@ -96,14 +96,18 @@ def shortest_path(source, target):
     node = Node(state=source, parent=None, action=None)
     frontier = StackFrontier()
     frontier.add(node)
-    
+    observed = set()
+
     while True:
         if frontier.empty():
             return None
         node = frontier.remove()
         #if node.state == target:
-            # TODO
-        
+            # TODO: return the path
+
+        # Mark node as explored
+        observed.add(node.state)
+
         # Expand the node
         neighbors = neighbors_for_person(node.state)
         for movie_id, person_id in neighbors:
