@@ -112,8 +112,9 @@ def shortest_path(source, target):
         neighbors = neighbors_for_person(node.state)
         for movie_id, person_id in neighbors:
             # Add neighbor to frontier
-            child_node = Node(state=person_id, parent=node, actionid=movie_id)
-            frontier.add(child_node)
+            child_node = Node(state=person_id, parent=node, action=movie_id)
+            if not frontier.contains_state(child_node.state) and child_node.state not in observed:
+                frontier.add(child_node)
 
 
     # TODO
