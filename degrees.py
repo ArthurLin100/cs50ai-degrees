@@ -94,7 +94,7 @@ def shortest_path(source, target):
     print(f"source is {source}, target is {target}")
     # Initialize the frontier
     node = Node(state=source, parent=None, action=None)
-    frontier = StackFrontier()
+    frontier = QueueFrontier()
     frontier.add(node)
     observed = set()
 
@@ -102,8 +102,15 @@ def shortest_path(source, target):
         if frontier.empty():
             return None
         node = frontier.remove()
-        #if node.state == target:
-            # TODO: return the path
+        if node.state == target:
+            # print(f"target found, node.state is {node.state}, node.action is {node.action}")
+            path = []
+            while node.parent is not None:
+                path.append((node.action, node.state))
+                node = node.parent
+            path.reverse()
+            return path
+            
 
         # Mark node as explored
         observed.add(node.state)
